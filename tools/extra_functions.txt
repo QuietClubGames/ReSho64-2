@@ -1,0 +1,8 @@
+# Function entry points the automatic discovery misses. One hex address per line.
+# A line starting with '-' removes a wrong entry: the code there belongs to the function before it.
+# 80001000: the loader's entry point (cart header +0x5C); the BIOS jumps here.
+80001000
+# 80100000: the game's exception handler; the loader points every CPU vector at it.
+80100000
+# 8011D130: main, called by the loader through the pointer at gp+0x3248.
+8011D130
