@@ -359,8 +359,10 @@ INSTALL
 2. Run Setup.exe.
 3. Choose your sams64_2.zip and your hng64.zip, and where to install. Then press Install.
 
-Setup checks the ROMs, builds the game and adds shortcuts. It takes a minute or two. Nothing is
-downloaded and no administrator rights are needed. Afterwards this folder can be deleted.
+Setup checks the ROMs, builds the game and adds shortcuts and an Apps & features entry (untick any of
+the three to skip it). It keeps a copy of your two zips in the game's roms folder and the game reads
+them from there. It takes a minute or two. Nothing is downloaded and no administrator rights are
+needed. Afterwards this folder can be deleted.
 
 Setup is not code-signed, so Windows may say "Windows protected your PC": choose More info, then Run anyway.
 
@@ -451,6 +453,7 @@ YOUR FILES (in the install folder)
   SDL2.dll, gamecontrollerdb.txt   controller support (SDL2 and the community list of controllers)
   nvram.bin       the arcade's own save memory: operator settings and records
   saves\\         your save states
+  roms\\           copies of your two zips, and zips.txt (Setup's list of what is where in them)
   previews\\       the widescreen preview pictures, made by Setup from your ROMs
   sams64_2.log    what happened in the last run (sams64_2.old.log is the run before)
   setup.log       what Setup did

@@ -396,3 +396,16 @@ be checked on a 16:9 monitor: `SAMS64_2_TEST_WINDOW=2124x896` with `--hidden-win
   the error comes after 20 s. Tested by suspending the game thread of a headless run: 6 s carries on (exit 0),
   22 s reports the error (exit 3).
 - Same 3 s watchdog is in ReSho 64 and ReFury (not changed there).
+
+## 2026-12-21: Setup tickbox and playing from the zips (all seven recomps)
+
+- **Apps & features tickbox** (ReSho64 #5): a third box in Setup's shortcut row, ticked by default; unticked =
+  what `/noregister` does (no registry write at all). Uninstall.exe is now always copied into the game folder.
+- **ROMs read from the player's zips** (ReSho64 #6): Setup still unpacks into `_build/roms` to build, then copies
+  the zips into `<dest>/roms` as `sams64_2.zip` / `hng64.zip` with `roms/zips.txt` (ROM file, zip copy, entry
+  name, found by checksum so any MAME naming works) and removes the unpacked folders, but only after a 120-frame
+  headless run of the installed game from the zips passes; otherwise the unpacked folders stay. Entries packed
+  other than stored / Deflate also keep them unpacked. `runtime/romfs.cpp` (own zip + Deflate reader, no library)
+  reads a ROM file from disk if it exists (dev tree, old installs), else from the zip. Install 224 -> 83 MB;
+  start-up 0.22 -> ~0.65 s. Dumped frames identical to the unpacked run (600, 1500, 2999); update over an old
+  unpacked install, settings kept; uninstall removes the copies.

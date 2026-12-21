@@ -1,5 +1,20 @@
 # ReSho 64 2 release notes
 
+## 0.1.1
+
+**Download:** `ReSho64-2-Setup.zip` below. To update, install into the same folder as before: your settings,
+controls, saved settings and records, and save states are kept.
+
+- **Smaller install: the ROMs stay zipped.** Setup now keeps a copy of your `sams64_2.zip` and `hng64.zip` in
+  the game's `roms` folder and the game reads them from there as it starts, instead of unpacking them. The
+  install goes from about 224 MB to 83 MB, and the game starts about half a second slower. Updating an older
+  install removes its unpacked ROMs. (If the game ever can't start from the zips, Setup keeps them unpacked as
+  before.)
+- **Apps & features is now a choice.** Setup has a third tickbox next to the two shortcut ones: untick it and
+  nothing is written to the Windows registry, so the game doesn't appear in Windows' installed programs. It can
+  still be uninstalled with `Uninstall.exe` in its folder, which Setup now always puts there. From the command
+  line, `Setup.exe /noregister` does the same.
+
 ## 0.1.0 (first test release)
 
 <p align="center"><img src="https://raw.githubusercontent.com/QuietClubGames/ReSho64-2/main/docs/images/fight_shrine.png" alt="Nakoruru against Taizan at the shrine, widescreen" width="720"></p>
