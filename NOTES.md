@@ -409,3 +409,20 @@ be checked on a 16:9 monitor: `SAMS64_2_TEST_WINDOW=2124x896` with `--hidden-win
   reads a ROM file from disk if it exists (dev tree, old installs), else from the zip. Install 224 -> 83 MB;
   start-up 0.22 -> ~0.65 s. Dumped frames identical to the unpacked run (600, 1500, 2999); update over an old
   unpacked install, settings kept; uninstall removes the copies.
+
+## 2026-12-24: GitHub #1 "Some graphical issues" (SegataNoKen)
+
+- **"The background turns to arcade graphics when hit" (Enhanced):** not a fallback. Every stage's backdrop (sky,
+  buildings, trees) is a 2D tilemap; only the floor and the fighters are 3D (`SAMS64_2_SHOW_NO3D` shows it). On a
+  big hit the camera zooms and the game magnifies the 2D backdrop, blocky on the arcade too (same frame headless).
+  Checked: a scripted fight in a hidden Enhanced widescreen window drew every frame with the renderer (no
+  `hd_draw_frame` false outside the first frames). Possible option (owner to decide): smooth the backdrop while
+  zoomed. ReSho 64 doesn't show it: its stages are 3D.
+- **Widescreen, HUD at the screen edges, fixed:** the full rage flame (group 2, x 0-144, lines 6-86) and the strip
+  under the health bar (x 88-152, lines 64-80) reach below the top band (72), so `hud_shift_for` left them in the
+  middle of the bar while the icon and bar moved out. Group 2 sprites starting in the top band and ending by line
+  100 now move with it.
+- **Widescreen ending, fixed:** the story text (a front tilemap, not sprites) slides in from past the arcade's left
+  edge; the wide sides showed it early, cut off at the screen edge. Outside fights (no fight display, no widened
+  full-screen picture) the front layers' columns outside the 512 are left out. Checked frames 40800-42600 of the
+  computer-played ladder (the ending), an attacking fight at 5000, and the attract mode / how-to-play demo.

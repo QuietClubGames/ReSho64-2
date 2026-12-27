@@ -614,10 +614,15 @@ void draw_sprites_line(int y) {
 //   bottom band (starts at line 360): left / right half
 // Only when the fight display is on screen (hud_on_screen): the how-to-play demo is an arena scene too,
 // and its picture of the control panel sits in the bottom band, where these rules would pull it apart.
-int hud_shift_for(int x, int y, int w, int h, int shift) {
+//   group 2 reaching a little below the top band (ReSho64-2 issue #1, 2026-12-24): the full rage flame behind
+//                                     the rage icon (x 0-144, lines 6-86) and the strip under the health bar
+//                                     (x 88-152, lines 64-80) stayed behind in the middle of the bar while the
+//                                     icon and the bar moved out. Group 2 is only the fight display (effects and
+//                                     banners are other groups), so it moves with the top band down to line 100.
+int hud_shift_for(int x, int y, int w, int h, int shift, bool display_group) {
     if (x < 256 && x + w > 256) return 0;                 // across the middle
     const int cx = x + w / 2;
-    if (y + h <= 72) return cx < 224 ? -shift : cx >= 288 ? shift : 0;
+    if (y + h <= 72 || (display_group && y < 72 && y + h <= 100)) return cx < 224 ? -shift : cx >= 288 ? shift : 0;
     if (y + h <= 260) return x + w <= 72 ? -shift : x >= 440 ? shift : 0;
     if (y >= 360) return cx < 256 ? -shift : shift;
     return 0;
@@ -713,7 +718,7 @@ void draw_sprites_buffer(int hud_shift = 0) {
             jdx = std::max<s32>(1, (s32)std::lround(dx / k));
         } else if (hud_shift && group < 0x4000) {         // a front-layer sprite: part of the fight display?
             const int width = (int)(((int64_t)(chainx + 1) * 0x100000 + dx - 1) / dx);
-            xpos = (s16)(xpos + hud_shift_for(xpos, ypos, width, (int)full_dstheight, hud_shift));
+            xpos = (s16)(xpos + hud_shift_for(xpos, ypos, width, (int)full_dstheight, hud_shift, group == 0x2000));
         }
         g_sprite_jobs.push_back({currentsprite, ypos, xpos, (int)full_dstheight, jdx, dy, chainx, chainy, chaini,
                                  xflip, yflip, zval, blend, group, checkerboard, mosaic});
@@ -1486,6 +1491,15 @@ void screen_update(bool split) {
         memset(g_over_w, 0, sizeof(g_over_w));
         draw_to_wide(g_over_w); g_over_mode = true;
         draw_front_layers();
+        // Outside the fights (no fight display, no widened full-screen picture), what the front layers hold past
+        // the arcade's 512 columns is out of sight on the arcade: the ending's story text slides in from there and
+        // showed early, cut off at the screen's left edge (ReSho64-2 issue #1, 2026-12-24). Left out of the sides.
+        if (!treat2d && !hud_on_screen())
+            for (int y = 0; y < VIDEO_H; y++) {
+                u32* row = &g_over_w[y * WIDE_W];
+                memset(row, 0, WIDE_M * sizeof(u32));
+                memset(row + WIDE_M + VIDEO_W, 0, (WIDE_W - WIDE_M - VIDEO_W) * sizeof(u32));
+            }
         g_use_layer_px = false;
         g_apply_sprite_treat = false;
         draw_to_picture();

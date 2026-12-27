@@ -1,5 +1,15 @@
 # ReSho 64 2 release notes
 
+## 0.1.2
+
+**Download:** `ReSho64-2-Setup.zip` below. To update, install into the same folder as before: your settings,
+controls, saved settings and records, and save states are kept.
+
+- **Widescreen, "HUD at the screen edges":** the rage flame behind the 怒 icon and the strip under the health
+  bar now move out to the screen edges with the rest of the fight display, instead of staying in the middle.
+- **Widescreen ending:** the story text no longer shows up early, cut off at the left edge of the screen; it
+  appears as on the arcade. (GitHub #1)
+
 ## 0.1.1
 
 **Download:** `ReSho64-2-Setup.zip` below. To update, install into the same folder as before: your settings,
@@ -96,6 +106,7 @@ like), and **D**, which dodges into or out of the screen.
 There is also a **Neo Geo pad** layout (A B X Y = A B C D), and every key and button can be changed in the
 menu's Controls page. **Alt+Enter** or **F11**: window / full screen. **F9**: enhanced graphics on / off.
 **F2**: the arcade's Test button (operator menu).
+**Arcade cabinet:** a player's **Coin + Start** pressed together opens the menu.
 
 ### Save states
 
